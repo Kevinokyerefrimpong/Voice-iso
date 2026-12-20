@@ -7,7 +7,7 @@ Trying to remove background noise from my laptop mic with Python. No machine lea
 
 Records 5 s from the mic, high-passes it at 80 Hz to get rid of rumble, and plots a spectrogram before and after.
 
-![spectrogram](step1_spectrogram.png)
+![spectrogram](Step1_specto.png)
 
 You can see the harmonics of my voice as the red lines, and they go up when I raised my pitch around 2 s. The filter only does something at the very bottom. The yellow background is mostly fan noise and that's still there, so that's the next thing to deal with.
 
