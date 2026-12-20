@@ -12,7 +12,7 @@ The noise is measured in the first second of the recording, where I stay quiet. 
 
 `step1_simple.py` records 5 s from the mic and removes rumble below 80 Hz with a 4th-order Butterworth filter.
 
-![step 1](step1_spectrogram.png)
+![step 1](Step1_specto.png)
 
 The red parallel lines are the harmonics of my voice. The filter only changes the very bottom of the spectrum. The background noise sits at the same frequencies as the voice, so a normal filter can't remove it.
 
@@ -26,13 +26,11 @@ clean = max(|X|² − α · noise, β · |X|²)
 
 α = 2 (subtract a bit extra since the noise fluctuates) and β = 0.02 (a floor so nothing goes negative).
 
-With a fan on it removed about 10 dB of noise:
+With a fan on it removed about 10 dB of noise (measured on the same quiet second it learned the noise from, so that number is optimistic, see results):
 
-![fan](step2_fan.png)
+![fan](Step_2_spectro.png)
 
-With the TV on it removed the steady hum but not the TV voices or music, because those change all the time and the method only knows the average noise:
-
-![tv](step2_tv.png)
+With the TV on it removed the steady hum but not the TV voices or music, because those change all the time and the method only knows the average noise.
 
 The downside is "musical noise": small random peaks of noise survive and sound like faint bubbling. You can see them as dots in the background.
 
@@ -46,7 +44,7 @@ gain = SNR / (1 + SNR)
 
 where SNR is how much stronger the voice is than the noise at each frequency. The SNR is smoothed over time using the previous frame ("decision-directed" estimation), so single noise peaks can't pop up as bubbles. The gain never goes below 0.1, so it turns down at most 20 dB.
 
-![comparison](step3_comparison.png)
+![comparison](Step_2_spectro_noisered_wein.png)
 
 ## Results
 
@@ -54,11 +52,13 @@ To measure fairly, I estimate the noise from the start of the recording and chec
 
 | Noise source | Method | Noise removed | Voice change |
 |---|---|---|---|
-| Fan | Spectral subtraction | [X] dB | [X] dB |
-| Fan | Wiener | [X] dB | [X] dB |
+| Fan | Spectral subtraction | 4.9 dB | 0.0 dB |
+| Fan | Wiener | 13.1 dB | 0.0 dB |
 | TV | Spectral subtraction | only the steady hum | – |
 
-Voice change close to 0 dB means the voice wasn't turned down.
+Voice change close to 0 dB means the voice wasn't turned down. The Wiener filter removes almost three times as much noise in dB without touching the voice, and without the bubbling.
+
+One thing I noticed: the noise level drops during the first couple of seconds of a recording and comes back later. I think Windows' own mic processing is adjusting itself, which makes the noise estimate a bit less accurate.
 
 ## What doesn't work
 

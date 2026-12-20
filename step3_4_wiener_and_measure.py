@@ -42,7 +42,7 @@ gain_ss = np.sqrt(clean_power / (power + 1e-12))
 #     snr  = how much louder the voice is than the noise, at each frequency
 #     gain = snr / (1 + snr)   -> close to 1 for voice, close to 0 for noise
 #     The snr is smoothed over time using the previous frame,
-#     so single random noise peaks can't pop up as "bubbles
+#     so single random noise peaks can't pop up as "bubbles".
 a = 0.98          # how much we trust the previous frame (0.9 - 0.99)
 g_min = 0.1       # never turn down more than 20 dB
 gain_w = np.zeros_like(power)
@@ -69,7 +69,7 @@ def level_change(a_sig, b_sig, start, end):
 
 print()
 print("                        Spectral sub.   Wiener")
-print(f"Noise removed (6-7.8 s)    {level_change(x, y_ss, 6.0, 7.8):5.1f} dB     {level_change(x, y_w, 6.0, 7.8):5.1f} dB")
+print(f"Noise removed (6.8-7.9 s)    {level_change(x, y_ss, 6.8, 7.9):5.1f} dB     {level_change(x, y_w, 6.8, 7.9):5.1f} dB")
 print(f"Voice change  (2-5 s)      {level_change(x, y_ss, 2.0, 5.0):5.1f} dB     {level_change(x, y_w, 2.0, 5.0):5.1f} dB")
 print("(Noise removed: higher is better. Voice change: close to 0 is best.)")
 
